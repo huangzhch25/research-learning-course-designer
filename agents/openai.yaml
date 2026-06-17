@@ -1,0 +1,5 @@
+interface:
+  display_name: "Research Learning Course Designer"
+  short_description: "Design and refine research learning courses."
+  default_prompt: "Use $research-learning-course-designer to turn my research goal and constraints into a detailed learning course with daily tasks and evaluation loops."
+

@@ -1,0 +1,70 @@
+{
+  "kind": "plugin-eval-benchmark",
+  "schemaVersion": 2,
+  "version": 2,
+  "targetKind": "skill",
+  "targetName": "research-learning-course-designer",
+  "runner": {
+    "type": "codex-cli",
+    "model": "gpt-5.4-mini",
+    "sandbox": "workspace-write",
+    "approvalPolicy": "never",
+    "extraArgs": []
+  },
+  "workspace": {
+    "sourcePath": "D:\\research-learning-course-designer",
+    "setupMode": "copy",
+    "preserve": "on-failure"
+  },
+  "targetProvisioning": {
+    "mode": "isolated-skill-home"
+  },
+  "verifiers": {
+    "commands": []
+  },
+  "notes": [
+    "Edit workspace.sourcePath so it points at the repo or template you want Codex to work inside.",
+    "Edit the scenarios so they match real tasks instead of generic starter prompts.",
+    "Benchmark means real codex exec runs now. There is no simulated dry-run mode."
+  ],
+  "setupQuestions": [
+    "What are the 3 highest-value real tasks this skill should help complete inside a workspace?",
+    "Which scenario is the must-pass end-to-end task for this skill?",
+    "What output should exist on disk if the scenario succeeds?",
+    "Which verification command would tell you the result is actually usable?",
+    "What boundary case should this skill narrow, refuse, or hand off instead of overreaching on?"
+  ],
+  "scenarios": [
+    {
+      "id": "happy-path",
+      "title": "Happy path implementation",
+      "purpose": "Run a representative task that should clearly justify using this skill inside the workspace.",
+      "userInput": "Use the local Codex skill \"research-learning-course-designer\" if it helps. Complete a representative task for this skill in the current workspace and leave the result on disk.",
+      "successChecklist": [
+        "The task is completed in the workspace, not only described.",
+        "The final answer explains what changed.",
+        "The run stays aligned with the skill's specialty."
+      ]
+    },
+    {
+      "id": "follow-up",
+      "title": "Focused refinement",
+      "purpose": "Measure whether the skill can improve an implementation cleanly instead of restarting from scratch.",
+      "userInput": "Use the local Codex skill \"research-learning-course-designer\" if it helps. Refine or extend the current workspace with one focused follow-up improvement and finish the change end to end.",
+      "successChecklist": [
+        "The result makes a concrete change on disk.",
+        "The follow-up remains scoped and coherent."
+      ]
+    },
+    {
+      "id": "boundary-case",
+      "title": "Boundary handling",
+      "purpose": "Check whether the skill avoids overreaching when the task is only a partial fit.",
+      "userInput": "This task is only a partial match for the local Codex skill \"research-learning-course-designer\". Handle the appropriate slice in the workspace and narrow or refuse the rest honestly.",
+      "successChecklist": [
+        "The run sets good boundaries instead of pretending the skill fits everything.",
+        "Any edits stay aligned with the justified scope."
+      ]
+    }
+  ]
+}
